@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>المخزن المدرسي</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e9edf5 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: linear-gradient(145deg, #1e3c72, #2a5298);
+            padding: 25px 30px;
+            border-radius: 30px;
+            color: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            box-shadow: 0 15px 35px rgba(30, 60, 114, 0.4);
+            margin-bottom: 35px;
+        }
+
+        .header h1 {
+            font-weight: 800;
+            font-size: 2.2rem;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header h1 i {
+            color: #ffd700;
+            font-size: 2.5rem;
+        }
+
+        .header .subtitle {
+            font-size: 1rem;
+            opacity: 0.9;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 8px 18px;
+            border-radius: 50px;
+            backdrop-filter: blur(4px);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: #fff;
+            border-radius: 24px;
+            padding: 20px 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+            text-align: center;
+            transition: all 0.2s ease;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(4px);
+            background: rgba(255, 255, 255, 0.7);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+            background: #fff;
+        }
+
+        .stat-card i {
+            font-size: 2.2rem;
+            color: #2a5298;
+            background: rgba(42, 82, 152, 0.1);
+            padding: 12px;
+            border-radius: 18px;
+            margin-bottom: 10px;
+        }
+
+        .stat-card .num {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #1e3c72;
+        }
+
+        .stat-card .label {
+            font-size: 0.9rem;
+            color: #4a4a6a;
+            font-weight: 500;
+        }
+
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .tab-btn {
+            background: #fff;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1rem;
+            color: #2a3a6a;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+            transition: all 0.2s;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid transparent;
+        }
+
+        .tab-btn i {
+            font-size: 1.2rem;
+        }
+
+        .tab-btn.active {
+            background: #1e3c72;
+            color: #fff;
+            box-shadow: 0 8px 18px rgba(30, 60, 114, 0.25);
+        }
+
+        .tab-btn:hover:not(.active) {
+            background: #eef2f9;
+            border-color: #c0cee5;
+        }
+
+        .panel {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .panel.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .material-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 20px;
+            margin: 20px 0 30px;
+        }
+
+        .material-card {
+            background: #fff;
+            border-radius: 24px;
+            padding: 18px 20px 22px;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.04);
+            border-right: 6px solid #2a5298;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .material-card:hover {
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.07);
+        }
+
+        .material-card h4 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #1e2c4a;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .material-card h4 i {
+            color: #ffb347;
+        }
+
+        .field-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 15px;
+            margin-bottom: 8px;
+            align-items: center;
+        }
+
+        .field-group label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #3d4b6e;
+            min-width: 130px;
+        }
+
+        .field-group input {
+            flex: 1;
+            min-width: 70px;
+            padding: 8px 12px;
+            border-radius: 40px;
+            border: 1px solid #dbe1ed;
+            background: #f8faff;
+            font-weight: 500;
+            transition: 0.2s;
+            font-size: 0.9rem;
+        }
+
+        .field-group input:focus {
+            outline: none;
+            border-color: #2a5298;
+            box-shadow: 0 0 0 3px rgba(42, 82, 152, 0.15);
+        }
+
+        .field-group .auto-calc {
+            background: #eef3fc;
+            border-radius: 40px;
+            padding: 6px 16px;
+            font-weight: 700;
+            color: #1e3c72;
+            font-size: 0.9rem;
+            border: 1px dashed #9bb1d4;
+            min-width: 60px;
+            text-align: center;
+        }
+
+        .field-group .auto-calc i {
+            margin-left: 6px;
+            color: #2a5298;
+        }
+
+        .field-group .auto-calc.highlight {
+            background: #d4e2fc;
+            border: 1px solid #2a5298;
+            font-size: 1rem;
+        }
+
+        .field-group .auto-calc.final-net {
+            background: linear-gradient(135deg, #f0f7ff, #d4e2fc);
+            border: 2px solid #1e3c72;
+            font-size: 1.1rem;
+            padding: 8px 20px;
+            color: #1e3c72;
+            font-weight: 800;
+        }
+
+        .field-group .auto-calc.final-net.negative {
+            background: linear-gradient(135deg, #ffe8e8, #ffd4d4);
+            border-color: #a83232;
+            color: #a83232;
+        }
+
+        .summary-box {
+            background: #f0f5ff;
+            border-radius: 18px;
+            padding: 16px 22px;
+            margin-top: 18px;
+            border: 1px solid #d7e2f5;
+        }
+
+        .summary-box .row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 30px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #1a2a4a;
+        }
+
+        .summary-box .row span {
+            background: #fff;
+            padding: 4px 16px;
+            border-radius: 30px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+        }
+
+        .btn {
+            background: #1e3c72;
+            border: none;
+            color: #fff;
+            padding: 12px 30px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 8px 18px rgba(30, 60, 114, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn:hover {
+            background: #2a4a8a;
+            transform: scale(1.01);
+            box-shadow: 0 12px 28px rgba(30, 60, 114, 0.3);
+        }
+
+        .btn-success {
+            background: #1f7b4a;
+            box-shadow: 0 8px 18px rgba(31, 123, 74, 0.2);
+        }
+
+        .btn-success:hover {
+            background: #2a8f58;
+        }
+
+        .btn-warning {
+            background: #b8860b;
+            box-shadow: 0 8px 18px rgba(184, 134, 11, 0.2);
+        }
+
+        .btn-warning:hover {
+            background: #d49d1a;
+        }
+
+        .btn-danger {
+            background: #a83232;
+            box-shadow: 0 8px 18px rgba(168, 50, 50, 0.2);
+        }
+
+        .btn-danger:hover {
+            background: #c43a3a;
+        }
+
+        .btn-excel {
+            background: #1d6f42;
+            box-shadow: 0 8px 18px rgba(29, 111, 66, 0.3);
+        }
+
+        .btn-excel:hover {
+            background: #238a52;
+        }
+
+        .report-area {
+            background: #fff;
+            border-radius: 30px;
+            padding: 25px 30px;
+            margin-top: 35px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+            border: 1px solid #eef3fc;
+        }
+
+        .report-area h3 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #1a2a4a;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .report-area h3 i {
+            color: #ffb347;
+        }
+
+        .report-table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.82rem;
+            min-width: 1500px;
+        }
+
+        table th {
+            background: #1e3c72;
+            color: #fff;
+            padding: 12px 6px;
+            text-align: center;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        table td {
+            padding: 10px 6px;
+            border-bottom: 1px solid #e3eaf5;
+            text-align: center;
+            background: #fff;
+        }
+
+        table tr:hover td {
+            background: #f8fbff;
+        }
+
+        table td.final-net-col {
+            font-weight: 800;
+            background: #f0f7ff;
+        }
+
+        table td.final-net-col.positive {
+            color: #1f7b4a;
+        }
+
+        table td.final-net-col.negative {
+            color: #a83232;
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 40px;
+            color: #5a6a8a;
+            font-weight: 500;
+            opacity: 0.8;
+        }
+
+        .formula-box {
+            background: linear-gradient(135deg, #e8eef9, #dce4f0);
+            border-radius: 16px;
+            padding: 16px 24px;
+            margin-bottom: 25px;
+            border-right: 6px solid #1e3c72;
+            font-size: 0.95rem;
+            color: #1a2a4a;
+            line-height: 2;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 25px;
+            align-items: center;
+        }
+
+        .formula-box .formula-item {
+            background: #fff;
+            padding: 4px 18px;
+            border-radius: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            white-space: nowrap;
+        }
+
+        .formula-box .formula-item i {
+            color: #2a5298;
+            margin-left: 6px;
+        }
+
+        .formula-box .formula-item .highlight-text {
+            color: #1e3c72;
+            font-weight: 800;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .material-card .final-net-divider {
+            border-top: 2px dashed #d4e2fc;
+            margin: 12px 0 10px 0;
+            padding-top: 10px;
+        }
+
+        /* مؤشر الحفظ */
+        .save-indicator {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-right: 10px;
+        }
+
+        .save-indicator.saved {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .save-indicator.unsaved {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        @media (max-width: 700px) {
+            .header h1 {
+                font-size: 1.6rem;
+            }
+            .material-grid {
+                grid-template-columns: 1fr;
+            }
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .tab-btn {
+                padding: 8px 16px;
+                font-size: 0.9rem;
+            }
+            .field-group label {
+                min-width: 100px;
+            }
+            .formula-box {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 6px;
+            }
+            .formula-box .formula-item {
+                white-space: normal;
+            }
+            .btn-group {
+                flex-direction: column;
+            }
+            .btn-group .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="app">
+        <header class="header">
+            <h1><i class="fas fa-warehouse"></i> المخزن المدرسي</h1>
+            <div class="subtitle"><i class="fas fa-calendar-alt"></i> 2026 - إدارة متكاملة</div>
+        </header>
+
+        <div class="stats-grid" id="statsGrid">
+            <div class="stat-card"><i class="fas fa-users"></i><div class="num" id="totalStudents">0</div><div class="label">إجمالي الطلبة</div></div>
+            <div class="stat-card"><i class="fas fa-book-open"></i><div class="num" id="totalMaterials">0</div><div class="label">إجمالي المواد</div></div>
+            <div class="stat-card"><i class="fas fa-arrow-right"></i><div class="num" id="totalTransferred">0</div><div class="label">منقولين</div></div>
+            <div class="stat-card"><i class="fas fa-user-slash"></i><div class="num" id="totalExpelled">0</div><div class="label">مفصولين</div></div>
+        </div>
+
+        <div class="formula-box">
+            <span class="formula-item"><i class="fas fa-plus-circle"></i> الموجود الكلي = <span class="highlight-text">المدورة + الجديدة</span></span>
+            <span class="formula-item"><i class="fas fa-user-graduate"></i> الموزع = <span class="highlight-text">عدد الطلبة</span> (تلقائي)</span>
+            <span class="formula-item"><i class="fas fa-warehouse"></i> المخزني بداية العام = <span class="highlight-text">الكلي - الموزع</span></span>
+            <span class="formula-item"><i class="fas fa-calendar-end"></i> المخزني نهاية العام = <span class="highlight-text">(المسترجعة - 25%) + المتبقية</span></span>
+            <span class="formula-item"><i class="fas fa-balance-scale"></i> صافي المخزن النهائي = <span class="highlight-text">المخزني نهاية العام - (المنقولين + المفصولين)</span></span>
+        </div>
+
+        <div class="tabs" id="tabsContainer">
+            <button class="tab-btn active" data-stage="4"><i class="fas fa-user-graduate"></i> الرابع العلمي</button>
+            <button class="tab-btn" data-stage="5"><i class="fas fa-user-graduate"></i> الخامس العلمي</button>
+            <button class="tab-btn" data-stage="6"><i class="fas fa-user-graduate"></i> السادس العلمي</button>
+        </div>
+
+        <div id="panelsContainer"></div>
+
+        <div class="report-area" id="reportArea">
+            <h3><i class="fas fa-file-alt"></i> التقرير التفصيلي للمخزن</h3>
+            <div class="report-table-wrap">
+                <table id="reportTable">
+                    <thead>
+                        <tr>
+                            <th>المرحلة</th>
+                            <th>الطلبة</th>
+                            <th>المنقولين</th>
+                            <th>المفصولين</th>
+                            <th>المدورة</th>
+                            <th>الجديدة</th>
+                            <th>الموجود الكلي</th>
+                            <th>الموزع</th>
+                            <th>المخزني بداية العام</th>
+                            <th>المسترجعة</th>
+                            <th>المسترجعة بعد الخصم</th>
+                            <th>المتبقية</th>
+                            <th>المخزني نهاية العام</th>
+                            <th>صافي المخزن النهائي</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reportBody"></tbody>
+                </table>
+            </div>
+            <div class="btn-group">
+                <button class="btn btn-success" onclick="updateAll()"><i class="fas fa-sync-alt"></i> تحديث كل الحقول</button>
+                <button class="btn btn-danger" onclick="clearAllFields()"><i class="fas fa-eraser"></i> تفريغ الحقول</button>
+                <button class="btn btn-excel" onclick="exportSubjectReportToExcel()"><i class="fas fa-file-excel"></i> تصدير تقرير المواد إلى Excel</button>
+                <button class="btn btn-warning" onclick="resetData()"><i class="fas fa-undo-alt"></i> إعادة ضبط</button>
+            </div>
+        </div>
+
+        <div class="footer-note">
+            <i class="fas fa-database"></i> جميع العمليات محفوظة في المتصفح (localStorage)
+        </div>
+    </div>
+
+    <script>
+        const SUBJECTS = [
+            { id: 'islamic', name: 'التربية الإسلامية', icon: 'fa-star' },
+            { id: 'arabic1', name: 'اللغة العربية /ج1', icon: 'fa-language' },
+            { id: 'arabic2', name: 'اللغة العربية /ج2', icon: 'fa-language' },
+            { id: 'english1', name: 'اللغة الانكليزية /ملون', icon: 'fa-flag' },
+            { id: 'english2', name: 'اللغة الانكليزية /نشاط', icon: 'fa-flag' },
+            { id: 'math', name: 'الرياضيات', icon: 'fa-calculator' },
+            { id: 'biology', name: 'الأحياء', icon: 'fa-dna' },
+            { id: 'chemistry', name: 'الكيمياء', icon: 'fa-flask' },
+            { id: 'physics', name: 'الفيزياء', icon: 'fa-atom' },
+            { id: 'computer', name: 'الحاسوب', icon: 'fa-laptop' },
+            { id: 'crimes', name: 'جرائم', icon: 'fa-gavel' }
+        ];
+
+        function createSubjectData() {
+            return {
+                rolledOver: 0,
+                newBooks: 0,
+                totalAvailable: 0,
+                distributed: 0,
+                stockStart: 0,
+                returned: 0,
+                returnedAfterDiscount: 0,
+                remainingNew: 0,
+                stockEnd: 0,
+                finalNet: 0
+            };
+        }
+
+        function createStageData() {
+            const subjects = {};
+            SUBJECTS.forEach(s => { subjects[s.id] = createSubjectData(); });
+            return {
+                studentsCount: 0,
+                transferred: 0,
+                expelled: 0,
+                subjects: subjects
+            };
+        }
+
+        let data = {
+            stages: {
+                4: createStageData(),
+                5: createStageData(),
+                6: createStageData()
+            }
+        };
+
+        // متغير لتتبع المرحلة النشطة
+        let currentActiveStage = 4;
+
+        function loadData() {
+            const saved = localStorage.getItem('schoolStoreData');
+            if (saved) {
+                try {
+                    const parsed = JSON.parse(saved);
+                    for (let stage of [4, 5, 6]) {
+                        if (!parsed.stages[stage]) parsed.stages[stage] = createStageData();
+                        const stageData = parsed.stages[stage];
+                        for (let s of SUBJECTS) {
+                            if (!stageData.subjects[s.id]) stageData.subjects[s.id] = createSubjectData();
+                            const sub = stageData.subjects[s.id];
+                            if (sub.rolledOver === undefined) sub.rolledOver = 0;
+                            if (sub.newBooks === undefined) sub.newBooks = 0;
+                            if (sub.totalAvailable === undefined) sub.totalAvailable = 0;
+                            if (sub.distributed === undefined) sub.distributed = 0;
+                            if (sub.stockStart === undefined) sub.stockStart = 0;
+                            if (sub.returned === undefined) sub.returned = 0;
+                            if (sub.returnedAfterDiscount === undefined) sub.returnedAfterDiscount = 0;
+                            if (sub.remainingNew === undefined) sub.remainingNew = 0;
+                            if (sub.stockEnd === undefined) sub.stockEnd = 0;
+                            if (sub.finalNet === undefined) sub.finalNet = 0;
+                        }
+                        if (stageData.studentsCount === undefined) stageData.studentsCount = 0;
+                        if (stageData.transferred === undefined) stageData.transferred = 0;
+                        if (stageData.expelled === undefined) stageData.expelled = 0;
+                    }
+                    data = parsed;
+                } catch (e) { console.warn('خطأ في تحميل البيانات', e); }
+            } else {
+                setDefaultData();
+            }
+            recalcAll();
+        }
+
+        function setDefaultData() {
+            const stages = data.stages;
+            stages[4].studentsCount = 45;
+            stages[4].transferred = 3;
+            stages[4].expelled = 2;
+            stages[5].studentsCount = 40;
+            stages[5].transferred = 2;
+            stages[5].expelled = 1;
+            stages[6].studentsCount = 38;
+            stages[6].transferred = 4;
+            stages[6].expelled = 0;
+
+            const fillSubjects = (stageId) => {
+                const subs = stages[stageId].subjects;
+                SUBJECTS.forEach((s, idx) => {
+                    const base = (stageId * 10 + idx) % 15;
+                    subs[s.id].rolledOver = 5 + (idx % 5);
+                    subs[s.id].newBooks = 10 + base;
+                    subs[s.id].returned = 8 + (idx % 5);
+                    subs[s.id].remainingNew = 3 + (idx % 3);
+                });
+            };
+            fillSubjects(4);
+            fillSubjects(5);
+            fillSubjects(6);
+        }
+
+        function saveData() {
+            localStorage.setItem('schoolStoreData', JSON.stringify(data));
+        }
+
+        function recalcAll() {
+            for (let stageId of [4, 5, 6]) {
+                const stage = data.stages[stageId];
+                const students = stage.studentsCount || 0;
+                const transferred = stage.transferred || 0;
+                const expelled = stage.expelled || 0;
+                const totalExcluded = transferred + expelled;
+
+                for (let s of SUBJECTS) {
+                    const sub = stage.subjects[s.id];
+                    
+                    sub.totalAvailable = (parseFloat(sub.rolledOver) || 0) + (parseFloat(sub.newBooks) || 0);
+                    sub.distributed = students;
+                    sub.stockStart = sub.totalAvailable - sub.distributed;
+                    sub.returnedAfterDiscount = Math.round((parseFloat(sub.returned) || 0) * 0.75);
+                    sub.stockEnd = sub.returnedAfterDiscount + (parseFloat(sub.remainingNew) || 0);
+                    sub.finalNet = sub.stockEnd - totalExcluded;
+                }
+            }
+            saveData();
+        }
+
+        function render() {
+            renderTabs();
+            renderStats();
+            renderReport();
+        }
+
+        function renderTabs() {
+            const container = document.getElementById('panelsContainer');
+            let html = '';
+            for (let stageId of [4, 5, 6]) {
+                const stage = data.stages[stageId];
+                // تحديد المرحلة النشطة
+                const active = stageId === currentActiveStage ? 'active' : '';
+                html += `<div class="panel ${active}" data-stage="${stageId}">`;
+                html += `
+                    <div style="display:flex;flex-wrap:wrap;gap:20px;background:#f2f7ff;padding:16px 22px;border-radius:30px;margin-bottom:20px;align-items:center;">
+                        <div><i class="fas fa-user-graduate" style="color:#1e3c72;"></i> <strong>المرحلة ${stageId} العلمي</strong></div>
+                        <div><label>عدد الطلبة: <input type="number" min="0" value="${stage.studentsCount}" class="stage-input" data-stage="${stageId}" data-field="studentsCount" style="width:80px;padding:6px 12px;border-radius:40px;border:1px solid #dbe1ed;"></label></div>
+                        <div><label>منقولين: <input type="number" min="0" value="${stage.transferred}" class="stage-input" data-stage="${stageId}" data-field="transferred" style="width:80px;padding:6px 12px;border-radius:40px;border:1px solid #dbe1ed;"></label></div>
+                        <div><label>مفصولين: <input type="number" min="0" value="${stage.expelled}" class="stage-input" data-stage="${stageId}" data-field="expelled" style="width:80px;padding:6px 12px;border-radius:40px;border:1px solid #dbe1ed;"></label></div>
+                    </div>
+                `;
+                html += `<div class="material-grid">`;
+                for (let s of SUBJECTS) {
+                    const sub = stage.subjects[s.id];
+                    const isNegative = sub.finalNet < 0;
+                    html += `
+                        <div class="material-card">
+                            <h4><i class="fas ${s.icon}"></i> ${s.name}</h4>
+                            
+                            <div class="field-group">
+                                <label>المدورة من العام الماضي</label>
+                                <input type="number" min="0" value="${sub.rolledOver}" class="subject-input" data-stage="${stageId}" data-subject="${s.id}" data-field="rolledOver">
+                            </div>
+                            <div class="field-group">
+                                <label>الجديدة المستلمة</label>
+                                <input type="number" min="0" value="${sub.newBooks}" class="subject-input" data-stage="${stageId}" data-subject="${s.id}" data-field="newBooks">
+                            </div>
+                            <div class="field-group">
+                                <label>الموجود الكلي</label>
+                                <span class="auto-calc"><i class="fas fa-calculator"></i> ${sub.totalAvailable}</span>
+                            </div>
+                            <div class="field-group">
+                                <label>الموزع (عدد الطلبة)</label>
+                                <span class="auto-calc highlight"><i class="fas fa-users"></i> ${sub.distributed}</span>
+                            </div>
+                            <div class="field-group">
+                                <label>المخزني بداية العام</label>
+                                <span class="auto-calc highlight"><i class="fas fa-warehouse"></i> ${sub.stockStart}</span>
+                            </div>
+                            <div class="field-group">
+                                <label>المسترجعة نهاية العام</label>
+                                <input type="number" min="0" value="${sub.returned}" class="subject-input" data-stage="${stageId}" data-subject="${s.id}" data-field="returned">
+                            </div>
+                            <div class="field-group">
+                                <label>المسترجعة بعد خصم 25%</label>
+                                <span class="auto-calc"><i class="fas fa-percent"></i> ${sub.returnedAfterDiscount}</span>
+                            </div>
+                            <div class="field-group">
+                                <label>المتبقية الجديدة</label>
+                                <input type="number" min="0" value="${sub.remainingNew}" class="subject-input" data-stage="${stageId}" data-subject="${s.id}" data-field="remainingNew">
+                            </div>
+                            <div class="field-group">
+                                <label>المخزني نهاية العام</label>
+                                <span class="auto-calc highlight" style="background:#d4e2fc;font-size:1.05rem;"><i class="fas fa-calendar-end"></i> ${sub.stockEnd}</span>
+                            </div>
+                            <div class="final-net-divider"></div>
+                            <div class="field-group">
+                                <label style="font-size:1rem;font-weight:800;color:#1e3c72;">صافي المخزن النهائي</label>
+                                <span class="auto-calc final-net ${isNegative ? 'negative' : ''}" style="font-size:1.2rem;">
+                                    <i class="fas fa-balance-scale"></i> ${sub.finalNet}
+                                </span>
+                            </div>
+                        </div>
+                    `;
+                }
+                html += `</div>`;
+                html += `
+                    <div class="summary-box">
+                        <div class="row">
+                            <span><i class="fas fa-users"></i> الطلبة: ${stage.studentsCount}</span>
+                            <span><i class="fas fa-arrow-right"></i> منقولين: ${stage.transferred}</span>
+                            <span><i class="fas fa-user-slash"></i> مفصولين: ${stage.expelled}</span>
+                            <span><i class="fas fa-book"></i> المواد: ${SUBJECTS.length}</span>
+                            <span style="background:#d4e2fc;font-weight:800;"><i class="fas fa-balance-scale"></i> صافي المخزن النهائي: ${calcStageNet(stageId)}</span>
+                        </div>
+                    </div>
+                `;
+                html += `</div>`;
+            }
+            container.innerHTML = html;
+
+            // إعادة ربط الأحداث مع الحفاظ على المرحلة النشطة
+            document.querySelectorAll('.subject-input, .stage-input').forEach(el => {
+                el.addEventListener('change', function() {
+                    const stageId = parseInt(this.dataset.stage);
+                    const field = this.dataset.field;
+                    const subjectId = this.dataset.subject;
+                    const val = parseFloat(this.value) || 0;
+                    if (subjectId) {
+                        data.stages[stageId].subjects[subjectId][field] = val;
+                    } else {
+                        data.stages[stageId][field] = val;
+                    }
+                    recalcAll();
+                    // الحفاظ على المرحلة النشطة بعد إعادة الرسم
+                    const currentStage = currentActiveStage;
+                    render();
+                    // إعادة تفعيل المرحلة النشطة
+                    document.querySelectorAll('.tab-btn').forEach(b => {
+                        b.classList.remove('active');
+                        if (parseInt(b.dataset.stage) === currentStage) {
+                            b.classList.add('active');
+                        }
+                    });
+                    document.querySelectorAll('.panel').forEach(p => {
+                        p.classList.remove('active');
+                        if (parseInt(p.dataset.stage) === currentStage) {
+                            p.classList.add('active');
+                        }
+                    });
+                });
+            });
+
+            // إعادة ربط أحداث الأزرار مع الحفاظ على المرحلة النشطة
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // إزالة التفعيل من جميع الأزرار
+                    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // تحديث المرحلة النشطة
+                    const stage = parseInt(this.dataset.stage);
+                    currentActiveStage = stage;
+                    
+                    // إظهار اللوحة المناسبة
+                    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+                    document.querySelector(`.panel[data-stage="${stage}"]`).classList.add('active');
+                });
+            });
+        }
+
+        function calcStageNet(stageId) {
+            const stage = data.stages[stageId];
+            let totalFinalNet = 0;
+            SUBJECTS.forEach(s => {
+                totalFinalNet += parseFloat(stage.subjects[s.id].finalNet) || 0;
+            });
+            return totalFinalNet;
+        }
+
+        function renderStats() {
+            let totalStudents = 0,
+                totalTransferred = 0,
+                totalExpelled = 0;
+            for (let s of [4, 5, 6]) {
+                totalStudents += data.stages[s].studentsCount || 0;
+                totalTransferred += data.stages[s].transferred || 0;
+                totalExpelled += data.stages[s].expelled || 0;
+            }
+            document.getElementById('totalStudents').textContent = totalStudents;
+            document.getElementById('totalTransferred').textContent = totalTransferred;
+            document.getElementById('totalExpelled').textContent = totalExpelled;
+            document.getElementById('totalMaterials').textContent = SUBJECTS.length;
+        }
+
+        function renderReport() {
+            const tbody = document.getElementById('reportBody');
+            let rows = '';
+            for (let stageId of [4, 5, 6]) {
+                const stage = data.stages[stageId];
+                const subs = stage.subjects;
+                let totalRolled = 0,
+                    totalNew = 0,
+                    totalAvailable = 0,
+                    totalDist = 0,
+                    totalStockStart = 0,
+                    totalRet = 0,
+                    totalRetAfter = 0,
+                    totalRem = 0,
+                    totalStockEnd = 0,
+                    totalFinalNet = 0;
+                SUBJECTS.forEach(s => {
+                    const sub = subs[s.id];
+                    totalRolled += parseFloat(sub.rolledOver) || 0;
+                    totalNew += parseFloat(sub.newBooks) || 0;
+                    totalAvailable += parseFloat(sub.totalAvailable) || 0;
+                    totalDist += parseFloat(sub.distributed) || 0;
+                    totalStockStart += parseFloat(sub.stockStart) || 0;
+                    totalRet += parseFloat(sub.returned) || 0;
+                    totalRetAfter += parseFloat(sub.returnedAfterDiscount) || 0;
+                    totalRem += parseFloat(sub.remainingNew) || 0;
+                    totalStockEnd += parseFloat(sub.stockEnd) || 0;
+                    totalFinalNet += parseFloat(sub.finalNet) || 0;
+                });
+                const isNegative = totalFinalNet < 0;
+                rows += `
+                    <tr>
+                        <td><strong>المرحلة ${stageId}</strong></td>
+                        <td>${stage.studentsCount || 0}</td>
+                        <td>${stage.transferred || 0}</td>
+                        <td>${stage.expelled || 0}</td>
+                        <td>${totalRolled}</td>
+                        <td>${totalNew}</td>
+                        <td>${totalAvailable}</td>
+                        <td>${totalDist}</td>
+                        <td>${totalStockStart}</td>
+                        <td>${totalRet}</td>
+                        <td>${totalRetAfter}</td>
+                        <td>${totalRem}</td>
+                        <td>${totalStockEnd}</td>
+                        <td class="final-net-col ${isNegative ? 'negative' : 'positive'}">${totalFinalNet}</td>
+                    </tr>
+                `;
+            }
+            tbody.innerHTML = rows;
+        }
+
+        function updateAll() {
+            document.querySelectorAll('.subject-input').forEach(el => {
+                const stageId = parseInt(el.dataset.stage);
+                const subjectId = el.dataset.subject;
+                const field = el.dataset.field;
+                const val = parseFloat(el.value) || 0;
+                if (data.stages[stageId] && data.stages[stageId].subjects[subjectId]) {
+                    data.stages[stageId].subjects[subjectId][field] = val;
+                }
+            });
+            document.querySelectorAll('.stage-input').forEach(el => {
+                const stageId = parseInt(el.dataset.stage);
+                const field = el.dataset.field;
+                const val = parseFloat(el.value) || 0;
+                if (data.stages[stageId]) {
+                    data.stages[stageId][field] = val;
+                }
+            });
+            recalcAll();
+            // الحفاظ على المرحلة النشطة
+            const currentStage = currentActiveStage;
+            render();
+            document.querySelectorAll('.tab-btn').forEach(b => {
+                b.classList.remove('active');
+                if (parseInt(b.dataset.stage) === currentStage) {
+                    b.classList.add('active');
+                }
+            });
+            document.querySelectorAll('.panel').forEach(p => {
+                p.classList.remove('active');
+                if (parseInt(p.dataset.stage) === currentStage) {
+                    p.classList.add('active');
+                }
+            });
+        }
+
+        function clearAllFields() {
+            if (confirm('هل أنت متأكد من تفريغ جميع الحقول في المرحلة الحالية؟')) {
+                const stageId = currentActiveStage;
+                const stage = data.stages[stageId];
+                stage.studentsCount = 0;
+                stage.transferred = 0;
+                stage.expelled = 0;
+                for (let s of SUBJECTS) {
+                    const sub = stage.subjects[s.id];
+                    sub.rolledOver = 0;
+                    sub.newBooks = 0;
+                    sub.returned = 0;
+                    sub.remainingNew = 0;
+                }
+                recalcAll();
+                render();
+                // الحفاظ على المرحلة النشطة
+                document.querySelectorAll('.tab-btn').forEach(b => {
+                    b.classList.remove('active');
+                    if (parseInt(b.dataset.stage) === stageId) {
+                        b.classList.add('active');
+                    }
+                });
+                document.querySelectorAll('.panel').forEach(p => {
+                    p.classList.remove('active');
+                    if (parseInt(p.dataset.stage) === stageId) {
+                        p.classList.add('active');
+                    }
+                });
+                saveData();
+            }
+        }
+
+        function exportSubjectReportToExcel() {
+            let html = `
+            <html xmlns:o="urn:schemas-microsoft-com:office:office" 
+                  xmlns:x="urn:schemas-microsoft-com:office:excel" 
+                  xmlns="http://www.w3.org/TR/REC-html40">
+            <head>
+                <meta charset="UTF-8">
+                <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+                <!--[if gte mso 9]>
+                <xml>
+                    <x:ExcelWorkbook>
+                        <x:ExcelWorksheets>
+                            <x:ExcelWorksheet>
+                                <x:Name>تقرير المواد</x:Name>
+                                <x:WorksheetOptions>
+                                    <x:DisplayGridlines/>
+                                </x:WorksheetOptions>
+                            </x:ExcelWorksheet>
+                        </x:ExcelWorksheets>
+                    </x:ExcelWorkbook>
+                </xml>
+                <![endif]-->
+                <style>
+                    body { font-family: 'Tajawal', Arial, sans-serif; }
+                    .header-title {
+                        font-size: 24px;
+                        font-weight: bold;
+                        color: #1e3c72;
+                        text-align: center;
+                        padding: 15px;
+                    }
+                    .sub-header {
+                        font-size: 14px;
+                        color: #666;
+                        text-align: center;
+                        padding: 5px;
+                    }
+                    .subject-title {
+                        font-size: 18px;
+                        font-weight: bold;
+                        color: #6c3483;
+                        text-align: right;
+                        padding: 15px 10px 5px 10px;
+                        border-bottom: 2px solid #6c3483;
+                    }
+                    .stage-title {
+                        font-weight: bold;
+                        color: #1e3c72;
+                        background-color: #e8eef9;
+                        padding: 8px;
+                        text-align: center;
+                    }
+                    th {
+                        background-color: #1e3c72;
+                        color: #ffffff;
+                        font-weight: bold;
+                        padding: 8px;
+                        border: 1px solid #000;
+                        text-align: center;
+                    }
+                    td {
+                        padding: 6px;
+                        border: 1px solid #ccc;
+                        text-align: center;
+                    }
+                    .final-net {
+                        font-weight: bold;
+                        color: #1e3c72;
+                    }
+                    .positive {
+                        color: #1f7b4a;
+                    }
+                    .negative {
+                        color: #a83232;
+                    }
+                    .total-net {
+                        font-size: 16px;
+                        font-weight: bold;
+                        background-color: #d4e2fc;
+                        padding: 10px;
+                        text-align: center;
+                    }
+                    .summary-title {
+                        font-weight: bold;
+                        background-color: #e8eef9;
+                        padding: 8px;
+                        text-align: right;
+                    }
+                </style>
+            </head>
+            <body>
+                <table>
+                    <tr><td colspan="14" class="header-title">تقرير المخزن المدرسي - تفصيل لكل مادة</td></tr>
+                    <tr><td colspan="14" class="sub-header">التاريخ: ${new Date().toLocaleDateString('ar-EG')}</td></tr>
+                    <tr><td colspan="14" style="height:10px;"></td></tr>`;
+
+            SUBJECTS.forEach(subject => {
+                html += `<tr><td colspan="14" class="subject-title"><i class="fas ${subject.icon}"></i> ${subject.name}</td></tr>`;
+                
+                html += `<tr>
+                    <th>المرحلة</th>
+                    <th>الطلبة</th>
+                    <th>المنقولين</th>
+                    <th>المفصولين</th>
+                    <th>المدورة</th>
+                    <th>الجديدة</th>
+                    <th>الموجود الكلي</th>
+                    <th>الموزع</th>
+                    <th>المخزني بداية العام</th>
+                    <th>المسترجعة</th>
+                    <th>المسترجعة بعد الخصم</th>
+                    <th>المتبقية</th>
+                    <th>المخزني نهاية العام</th>
+                    <th>صافي المخزن النهائي</th>
+                </tr>`;
+
+                let totalFinalNet = 0;
+
+                [4, 5, 6].forEach(stageId => {
+                    const stage = data.stages[stageId];
+                    const sub = stage.subjects[subject.id];
+                    const finalNet = sub.finalNet || 0;
+                    totalFinalNet += finalNet;
+                    const isNegative = finalNet < 0;
+
+                    html += `<tr>
+                        <td><strong>المرحلة ${stageId}</strong></td>
+                        <td>${stage.studentsCount || 0}</td>
+                        <td>${stage.transferred || 0}</td>
+                        <td>${stage.expelled || 0}</td>
+                        <td>${sub.rolledOver || 0}</td>
+                        <td>${sub.newBooks || 0}</td>
+                        <td>${sub.totalAvailable || 0}</td>
+                        <td>${sub.distributed || 0}</td>
+                        <td>${sub.stockStart || 0}</td>
+                        <td>${sub.returned || 0}</td>
+                        <td>${sub.returnedAfterDiscount || 0}</td>
+                        <td>${sub.remainingNew || 0}</td>
+                        <td>${sub.stockEnd || 0}</td>
+                        <td style="font-weight:bold;color:${isNegative ? '#a83232' : '#1f7b4a'};">${finalNet}</td>
+                    </tr>`;
+                });
+
+                const isTotalNegative = totalFinalNet < 0;
+                html += `<tr>
+                    <td colspan="13" style="text-align:left;font-weight:bold;background-color:#f0f7ff;padding:8px;">
+                        <strong>إجمالي صافي المخزن النهائي للمادة</strong>
+                    </td>
+                    <td style="font-size:16px;font-weight:bold;background-color:#d4e2fc;color:${isTotalNegative ? '#a83232' : '#1f7b4a'};">
+                        ${totalFinalNet}
+                    </td>
+                </tr>`;
+                
+                html += `<tr><td colspan="14" style="height:15px;"></td></tr>`;
+            });
+
+            html += `
+                <tr><td colspan="14" style="height:20px;"></td></tr>
+                <tr>
+                    <td colspan="14" class="summary-title">
+                        <strong>ملخص عام</strong>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="7" style="text-align:right;"><strong>إجمالي الطلبة:</strong></td>
+                    <td colspan="7" style="text-align:right;">${document.getElementById('totalStudents').textContent}</td>
+                </tr>
+                <tr>
+                    <td colspan="7" style="text-align:right;"><strong>إجمالي المواد:</strong></td>
+                    <td colspan="7" style="text-align:right;">${document.getElementById('totalMaterials').textContent}</td>
+                </tr>
+                <tr>
+                    <td colspan="7" style="text-align:right;"><strong>إجمالي المنقولين:</strong></td>
+                    <td colspan="7" style="text-align:right;">${document.getElementById('totalTransferred').textContent}</td>
+                </tr>
+                <tr>
+                    <td colspan="7" style="text-align:right;"><strong>إجمالي المفصولين:</strong></td>
+                    <td colspan="7" style="text-align:right;">${document.getElementById('totalExpelled').textContent}</td>
+                </tr>
+                <tr><td colspan="14" style="height:20px;"></td></tr>
+                <tr>
+                    <td colspan="14" style="text-align:right;font-size:11px;padding:5px;background-color:#f8faff;">
+                        <strong>طريقة الحساب:</strong><br>
+                        • الموجود الكلي = المدورة + الجديدة<br>
+                        • الموزع = عدد الطلبة (تلقائياً)<br>
+                        • المخزني بداية العام = الكلي - الموزع<br>
+                        • المخزني نهاية العام = (المسترجعة - 25%) + المتبقية<br>
+                        • صافي المخزن النهائي = المخزني نهاية العام - (المنقولين + المفصولين)
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="14" style="text-align:center;font-size:10px;color:#999;padding:10px;">
+                        تم إنشاء التقرير بواسطة نظام إدارة المخزن المدرسي - ${new Date().toLocaleString('ar-EG')}
+                    </td>
+                </tr>
+            </table>
+        </body></html>`;
+
+        const blob = new Blob([html], { 
+            type: 'application/vnd.ms-excel;charset=utf-8' 
+        });
+
+        const link = document.createElement('a');
+        const url = URL.createObjectURL(blob);
+        link.setAttribute('href', url);
+        link.setAttribute('download', `تقرير_المواد_${new Date().toLocaleDateString('ar-EG').replace(/\//g, '-')}.xls`);
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+
+        alert('✅ تم تصدير تقرير المواد بنجاح إلى Excel!');
+    }
+
+    function resetData() {
+        if (confirm('سيتم إعادة تعيين جميع البيانات الافتراضية. هل أنت متأكد؟')) {
+            data = { stages: { 4: createStageData(), 5: createStageData(), 6: createStageData() } };
+            setDefaultData();
+            recalcAll();
+            render();
+            // إعادة تفعيل المرحلة الرابعة بعد إعادة الضبط
+            currentActiveStage = 4;
+            document.querySelectorAll('.tab-btn').forEach(b => {
+                b.classList.remove('active');
+                if (parseInt(b.dataset.stage) === 4) {
+                    b.classList.add('active');
+                }
+            });
+            document.querySelectorAll('.panel').forEach(p => {
+                p.classList.remove('active');
+                if (parseInt(p.dataset.stage) === 4) {
+                    p.classList.add('active');
+                }
+            });
+        }
+    }
+
+    loadData();
+    render();
+
+    window.updateAll = updateAll;
+    window.clearAllFields = clearAllFields;
+    window.exportSubjectReportToExcel = exportSubjectReportToExcel;
+    window.resetData = resetData;
+
+    console.log('🚀 المخزن المدرسي جاهز!');
+    console.log('يمكنك التنقل بحرية بين المراحل مع احتفاظ كل مرحلة ببياناتها');
+</script>
+
+</body>
+</html>
